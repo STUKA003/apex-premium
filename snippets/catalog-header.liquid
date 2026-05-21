@@ -1,0 +1,75 @@
+{%- comment -%}
+  Cabeçalho do catálogo: título + cartões de coleção (opcional).
+  Parâmetros: section, catalog_page_url (opcional), active_col (opcional)
+{%- endcomment -%}
+{%- liquid
+  assign catalog_base = catalog_page_url
+  if catalog_base == blank
+    assign catalog_base = pages['catalogo'].url | default: page.url
+  endif
+  assign active_col = active_col | default: request.params.col | default: '' | strip
+-%}
+<header class="catalog-intro">
+  <div class="catalog-intro__text">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="catalog-intro__eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1 class="catalog-intro__title">{{ section.settings.heading | default: 'Catálogo' }}</h1>
+    {%- if section.settings.description != blank -%}
+      <p class="catalog-intro__description">{{ section.settings.description }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_category_cards -%}
+    {%- assign has_category_blocks = false -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'category' and block.settings.collection != blank and block.settings.collection.products_count > 0 -%}
+        {%- assign has_category_blocks = true -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+
+    {%- if has_category_blocks -%}
+      <div class="catalog-categories" aria-label="{{ 'catalog.nav_label' | t }}">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'category' and block.settings.collection != blank and block.settings.collection.products_count > 0 -%}
+            {%- assign cat = block.settings.collection -%}
+            {%- capture cat_href -%}{% render 'catalog-collection-link', collection: cat, catalog_url: catalog_base %}{%- endcapture -%}
+            <a
+              href="{{ cat_href | strip }}"
+              class="catalog-cat-card{% if active_col == cat.handle %} is-active{% endif %}"
+              {% if active_col == cat.handle %}aria-current="true"{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              <div class="catalog-cat-card__media">
+                {%- if cat.featured_image != blank -%}
+                  <img
+                    src="{{ cat.featured_image | image_url: width: 600 }}"
+                    alt="{{ cat.title | escape }}"
+                    loading="lazy"
+                    width="400"
+                    height="500"
+                  >
+                {%- elsif cat.products.first.featured_image != blank -%}
+                  <img
+                    src="{{ cat.products.first.featured_image | image_url: width: 600 }}"
+                    alt="{{ cat.title | escape }}"
+                    loading="lazy"
+                    width="400"
+                    height="500"
+                  >
+                {%- else -%}
+                  {% render 'placeholder-media', label: cat.title %}
+                {%- endif -%}
+              </div>
+              <div class="catalog-cat-card__info">
+                <span class="catalog-cat-card__label">{{ block.settings.label | default: cat.title }}</span>
+                <span class="catalog-cat-card__count">{{ cat.products_count }} {{ 'catalog.pieces' | t }}</span>
+              </div>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</header>

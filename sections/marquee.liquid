@@ -1,0 +1,40 @@
+<section class="marquee"><div class="marquee__track">
+  {% for block in section.blocks %}<span class="marquee__item" {{ block.shopify_attributes }}>{{ block.settings.text }}</span>{% endfor %}
+  {% for block in section.blocks %}<span class="marquee__item" aria-hidden="true">{{ block.settings.text }}</span>{% endfor %}
+</div></section>
+{% schema %}
+{
+  "name": "Marquee",
+  "tag": "section",
+  "blocks": [
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "default": "Premium quality",
+          "label": "Text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marquee",
+      "blocks": [
+        {
+          "type": "text"
+        },
+        {
+          "type": "text"
+        },
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

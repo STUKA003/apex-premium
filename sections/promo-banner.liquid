@@ -1,0 +1,25 @@
+{%- if section.settings.text != blank -%}
+  <section class="section section--tight promo-banner-section">
+    <div class="page-width">
+      <a href="{{ section.settings.link | default: pages['catalogo'].url }}" class="promo-banner">
+        {{ section.settings.text }}
+      </a>
+    </div>
+  </section>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Promo banner",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "default": "Envio na UE · Pagamento seguro — Ver catálogo",
+      "label": "Text"
+    },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "presets": [{ "name": "Promo banner" }]
+}
+{% endschema %}

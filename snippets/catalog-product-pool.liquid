@@ -1,0 +1,32 @@
+{%- comment -%}
+  Produtos das coleções do catálogo (sem fallback por handle demo).
+  Parâmetros: active_tipo (opcional), active_col (handle de coleção, opcional)
+{%- endcomment -%}
+{%- liquid
+  assign pool_col_handles = settings.catalog_collection_handles | default: 'tecnologia,informatica,cozinha,casa,novidades' | strip | split: ','
+  assign active_col = active_col | default: '' | strip
+  assign pool_shown = '|'
+  assign pool_rendered = 0
+
+  if active_col != blank
+    assign pool_col_handles = active_col | split: ','
+  endif
+-%}
+
+{%- for col_handle in pool_col_handles -%}
+  {%- assign pool_col = collections[col_handle] -%}
+  {%- if pool_col != blank -%}
+    {%- for product in pool_col.products -%}
+      {%- assign pool_token = '|' | append: product.id | append: '|' -%}
+      {%- unless pool_shown contains pool_token -%}
+        {%- if active_tipo == blank or product.type == active_tipo -%}
+          {%- assign pool_shown = pool_shown | append: product.id | append: '|' -%}
+          {%- assign pool_rendered = pool_rendered | plus: 1 -%}
+          <div class="catalog-grid__item" data-product-type="{{ product.type | escape }}" data-collection-handle="{{ col_handle | escape }}">
+            {% render 'product-card', product: product, card_index: pool_rendered %}
+          </div>
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}

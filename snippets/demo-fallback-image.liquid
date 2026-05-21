@@ -1,0 +1,27 @@
+{%- comment -%}
+  Imagens de fallback (tech / casa). Uso: {% render 'demo-fallback-image', id: 'hero' %}
+{%- endcomment -%}
+{%- liquid
+  case id
+    when 'hero'
+      assign demo_src = 'https://images.unsplash.com/photo-1526731761190-24c8c0c4b0e0?w=2000&q=80'
+    when 'lifestyle'
+      assign demo_src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1200&q=80'
+    when 'parallax'
+      assign demo_src = 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=2000&q=80'
+    when 'category-1'
+      assign demo_src = 'https://images.unsplash.com/photo-1498049794561-7780e7231661?w=800&q=80'
+    when 'category-2'
+      assign demo_src = 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=800&q=80'
+    when 'category-3'
+      assign demo_src = 'https://images.unsplash.com/photo-1585659722983-408655798103?w=800&q=80'
+    when 'category-4'
+      assign demo_src = 'https://images.unsplash.com/photo-1556740758-90de374c12d0?w=800&q=80'
+    when 'before'
+      assign demo_src = 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80'
+    when 'after'
+      assign demo_src = 'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=700&q=80'
+    else
+      assign demo_src = 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&q=80'
+  endcase
+-%}{{- demo_src -}}

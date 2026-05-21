@@ -1,0 +1,80 @@
+{%- comment -%}
+  Filtros por tipo apenas para produtos desta coleção.
+  Parâmetros: section, collection, filter_base, active_tipo, product_count
+{%- endcomment -%}
+{%- liquid
+  assign filter_base = filter_base | default: collection.url
+  assign active_tipo = active_tipo | default: request.params.tipo | default: ''
+  assign types_seen = '|'
+  assign type_entries = ''
+-%}
+
+{%- for product in collection.products -%}
+  {%- assign type_value = product.type | strip -%}
+  {%- if type_value != blank -%}
+    {%- assign type_key = '|' | append: type_value | append: '|' -%}
+    {%- unless types_seen contains type_key -%}
+      {%- assign types_seen = types_seen | append: type_value | append: '|' -%}
+      {%- assign type_count = 0 -%}
+      {%- for p in collection.products -%}
+        {%- if p.type == type_value -%}
+          {%- assign type_count = type_count | plus: 1 -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign type_label = type_value -%}
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'product_type' and block.settings.type_value == type_value -%}
+          {%- assign type_label = block.settings.label | default: type_value -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- assign type_query = type_value | url_encode -%}
+      {%- assign type_href = filter_base | append: '?tipo=' | append: type_query -%}
+      {%- capture type_chip -%}
+        <a
+          href="{{ type_href }}"
+          class="catalog-types__chip{% if active_tipo == type_value %} is-active{% endif %}"
+          data-type-filter="{{ type_value | escape }}"
+          data-type-label="{{ type_label | escape }}"
+          {% if active_tipo == type_value %}aria-current="true"{% endif %}
+        >
+          {{ type_label }}
+          <span class="catalog-types__count">{{ type_count }}</span>
+        </a>
+      {%- endcapture -%}
+      {%- assign type_entries = type_entries | append: type_chip -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- if type_entries != blank -%}
+  <div class="catalog-shop" data-catalog-types>
+    <div class="catalog-shop__head">
+      <p class="catalog-shop__meta">
+        <span class="catalog-shop__count" data-catalog-count>{{ product_count }}</span>
+        {{ 'catalog.items_label' | t }}
+        {%- if active_tipo != blank -%}
+          {%- assign active_type_label = active_tipo -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'product_type' and block.settings.type_value == active_tipo -%}
+              {%- assign active_type_label = block.settings.label | default: active_tipo -%}
+            {%- endif -%}
+          {%- endfor -%}
+          <span class="catalog-shop__sep">·</span>
+          <span class="catalog-shop__active" data-catalog-active-label>{{ active_type_label }}</span>
+          <a href="{{ filter_base }}" class="catalog-shop__clear">{{ 'catalog.clear_filter' | t }}</a>
+        {%- endif -%}
+      </p>
+    </div>
+    <div class="catalog-types__scroll" role="group" aria-label="{{ 'catalog.type_label' | t }}">
+      <a
+        href="{{ filter_base }}"
+        class="catalog-types__chip{% if active_tipo == blank %} is-active{% endif %}"
+        data-type-filter=""
+        {% if active_tipo == blank %}aria-current="true"{% endif %}
+      >
+        {{ 'catalog.all_types' | t }}
+      </a>
+      {{ type_entries }}
+    </div>
+  </div>
+{%- endif -%}

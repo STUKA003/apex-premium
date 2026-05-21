@@ -1,0 +1,24 @@
+<section class="section reviews-section">
+  <div class="page-width text-center">
+    {% if section.settings.heading != blank %}
+      <h2 class="section__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    <div class="reviews-section__stars" aria-hidden="true">
+      {% for i in (1..5) %}{% render 'icon', icon: 'star', size: 22 %}{% endfor %}
+    </div>
+    <p class="reviews-section__rating">{{ section.settings.rating }}</p>
+    <p class="reviews-section__meta">{{ section.settings.review_count }}</p>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Reviews summary",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Confiança na compra", "label": "Heading" },
+    { "type": "text", "id": "rating", "default": "4.8", "label": "Rating" },
+    { "type": "text", "id": "review_count", "default": "Avaliações verificadas", "label": "Review Count" }
+  ],
+  "presets": [{ "name": "Reviews summary" }]
+}
+{% endschema %}

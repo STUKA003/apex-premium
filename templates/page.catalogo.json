@@ -1,0 +1,44 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-catalog",
+      "settings": {
+        "eyebrow": "Catálogo completo",
+        "heading": "Todos os departamentos",
+        "description": "Filtra por departamento ou explora as novidades. Tecnologia, informática, cozinha e utilidades para casa.",
+        "show_category_cards": true,
+        "show_type_filters": false
+      },
+      "blocks": {
+        "cat_tecnologia": {
+          "type": "category",
+          "settings": { "label": "Tecnologia", "collection": "tecnologia" }
+        },
+        "cat_informatica": {
+          "type": "category",
+          "settings": { "label": "Informática", "collection": "informatica" }
+        },
+        "cat_cozinha": {
+          "type": "category",
+          "settings": { "label": "Cozinha", "collection": "cozinha" }
+        },
+        "cat_casa": {
+          "type": "category",
+          "settings": { "label": "Casa & utilidades", "collection": "casa" }
+        },
+        "cat_novidades": {
+          "type": "category",
+          "settings": { "label": "Novidades", "collection": "novidades" }
+        }
+      },
+      "block_order": [
+        "cat_tecnologia",
+        "cat_informatica",
+        "cat_cozinha",
+        "cat_casa",
+        "cat_novidades"
+      ]
+    }
+  },
+  "order": ["main"]
+}

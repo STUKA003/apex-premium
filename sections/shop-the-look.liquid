@@ -1,0 +1,62 @@
+<section class="section"><div class="page-width">
+  <h2 class="section__heading text-center" style="margin-bottom:2rem">{{ section.settings.heading }}</h2>
+  <div style="position:relative;border-radius:var(--radius);overflow:hidden">
+    {% if section.settings.image %}<img src="{{ section.settings.image | image_url: width: 1200 }}" alt="" style="width:100%" loading="lazy">{% endif %}
+    {% for block in section.blocks %}
+      <a href="{{ block.settings.product.url | default: '#' }}" style="position:absolute;left:{{ block.settings.pos_x }}%;top:{{ block.settings.pos_y }}%;width:24px;height:24px;background:#fff;border-radius:50%;box-shadow:var(--shadow-md);display:flex;align-items:center;justify-content:center" {{ block.shopify_attributes }}>+</a>
+    {% endfor %}
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Shop the look",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Shop the look",
+      "label": "Heading"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "label": "X %"
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "min": 0,
+          "max": 100,
+          "default": 50,
+          "label": "Y %"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the look"
+    }
+  ]
+}
+{% endschema %}

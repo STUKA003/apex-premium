@@ -1,0 +1,43 @@
+<section class="section"><div class="page-width">
+  <h2 class="section__heading text-center" style="margin-bottom:2rem">{{ section.settings.heading }}</h2>
+  <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;text-align:center">
+    <thead><tr><th></th>{% for block in section.blocks %}<th {{ block.shopify_attributes }}>{{ block.settings.title }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for i in (1..3) %}
+        <tr style="border-top:1px solid var(--color-border)"><td style="padding:1rem;text-align:left">Feature {{ i }}</td>{% for block in section.blocks %}<td style="padding:1rem">✓</td>{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+</div></section>
+{% schema %}
+{
+  "name": "Comparison table",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Compare",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "Column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Comparison"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,22 @@
+query {
+  products(first: 50) {
+    edges {
+      node {
+        handle
+        featuredImage {
+          url
+        }
+        media(first: 3) {
+          nodes {
+            ... on MediaImage {
+              status
+              image {
+                url
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

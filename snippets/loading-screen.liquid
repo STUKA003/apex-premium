@@ -1,0 +1,12 @@
+{%- if settings.enable_loading_screen -%}
+<div class="loading-screen" data-loading-screen aria-hidden="true">
+  <div class="loading-screen__inner">
+    {%- if settings.logo != blank -%}
+      <img src="{{ settings.logo | image_url: width: 200 }}" alt="{{ shop.name }}" width="120" height="auto" class="loading-screen__logo">
+    {%- else -%}
+      <span class="loading-screen__text">{{ shop.name }}</span>
+    {%- endif -%}
+    <div class="loading-screen__bar"><span class="loading-screen__progress"></span></div>
+  </div>
+</div>
+{%- endif -%}

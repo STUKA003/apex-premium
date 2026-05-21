@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Lançamentos",
+        "heading": "Novidades",
+        "description": "Produtos recém-importados — gadgets, tech e utilidades para casa.",
+        "show_catalog_link": true,
+        "show_type_filters": false,
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": ["main"]
+}

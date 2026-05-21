@@ -1,0 +1,26 @@
+<section class="section" {% if settings.enable_animations %}data-reveal{% endif %}>
+  <div class="page-width">
+    {%- liquid
+      assign catalog_page_url = pages['catalogo'].url | default: routes.all_products_collection_url
+      assign col = section.settings.collection
+    -%}
+    <div class="section__header">
+      <h2 class="section__heading">{{ section.settings.heading | default: col.title }}</h2>
+      {% if section.settings.description != blank %}<p class="section__subheading">{{ section.settings.description }}</p>{% endif %}
+    </div>
+    {%- if col != blank and col.products_count > 0 -%}
+      <div class="grid grid--{{ section.settings.columns }}">
+        {%- for product in col.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', product: product, card_index: forloop.index %}
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.show_view_all -%}
+        {%- capture view_all_href -%}{% render 'catalog-collection-link', collection: col, catalog_url: catalog_page_url %}{%- endcapture -%}
+        <p class="text-center mt-2"><a href="{{ view_all_href | strip }}" class="btn btn--secondary">{{ section.settings.view_all_label }}</a></p>
+      {%- endif -%}
+    {%- else -%}
+      {% render 'home-collection-empty', catalog_url: catalog_page_url, collection: col %}
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}{"name":"Featured collection","tag":"section","settings":[{"type":"text","id":"heading","label":"Heading"},{"type":"textarea","id":"description","label":"Description"},{"type":"collection","id":"collection","label":"Collection"},{"type":"range","id":"products_to_show","min":2,"max":12,"step":1,"default":4,"label":"Products"},{"type":"select","id":"columns","label":"Columns","options":[{"value":"2","label":"2"},{"value":"3","label":"3"},{"value":"4","label":"4"}],"default":"4"},{"type":"checkbox","id":"show_view_all","label":"View all button","default":true},{"type":"text","id":"view_all_label","label":"View all label","default":"Ver tudo"}],"presets":[{"name":"Featured collection"}]}{% endschema %}

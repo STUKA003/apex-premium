@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Departamento",
+        "heading": "Informática",
+        "description": "Periféricos, cabos, armazenamento e acessórios para PC e escritório.",
+        "show_catalog_link": true,
+        "show_type_filters": false,
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": ["main"]
+}

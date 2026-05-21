@@ -1,0 +1,138 @@
+{
+  "general": {
+    "breadcrumb": "Navegação",
+    "search": "Pesquisar",
+    "search_placeholder": "Pesquisar produtos...",
+    "close": "Fechar",
+    "menu": "Menu",
+    "cart": "Carrinho",
+    "account": "Conta",
+    "loading": "A carregar",
+    "skip_to_content": "Saltar para o conteúdo",
+    "pagination": {
+      "previous": "Anterior",
+      "next": "Seguinte",
+      "page": "Página {{ number }}"
+    },
+    "share": "Partilhar",
+    "copy_link": "Copiar link",
+    "link_copied": "Link copiado"
+  },
+  "accessibility": {
+    "skip_to_content": "Saltar para o conteúdo",
+    "close": "Fechar",
+    "loading": "A carregar",
+    "unit_price_separator": "por",
+    "toggle_theme": "Alternar tema claro ou escuro"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Adicionar ao carrinho",
+      "sold_out": "Esgotado",
+      "unavailable": "Indisponível",
+      "quantity": "Quantidade",
+      "in_stock": "Em stock",
+      "low_stock": "Apenas {{ count }} disponíveis",
+      "out_of_stock": "Sem stock",
+      "on_sale": "Promoção",
+      "new": "Novo",
+      "quick_add": "Adicionar rápido",
+      "view_product": "Ver produto",
+      "price": {
+        "from": "Desde {{ price }}",
+        "regular": "Preço normal",
+        "sale": "Preço promocional"
+      }
+    }
+  },
+  "home": {
+    "empty_products_title": "Ainda sem produtos nesta secção",
+    "empty_products_text": "Novos produtos aparecem aqui em breve. Enquanto isso, explora o catálogo completo.",
+    "empty_products_cta": "Ir ao catálogo"
+  },
+  "footer": {
+    "shop_title": "Loja",
+    "info_title": "Informação",
+    "link_new": "Novidades",
+    "link_tech": "Tecnologia",
+    "link_informatica": "Informática",
+    "link_kitchen": "Cozinha",
+    "link_home": "Casa & utilidades",
+    "link_about": "Sobre nós",
+    "link_contact": "Contacto",
+    "payment_methods": "Aceitamos"
+  },
+  "catalog": {
+    "all": "Todos",
+    "nav_label": "Categorias do catálogo",
+    "back": "Voltar ao catálogo",
+    "pieces": "peças",
+    "items_label": "produtos",
+    "type_label": "Tipo de peça",
+    "shop_by_type": "Comprar por tipo",
+    "all_types": "Todas as peças",
+    "clear_filter": "Ver tudo",
+    "no_type_results": "Nenhum produto neste tipo. Experimenta outro tipo de peça."
+  },
+  "collections": {
+    "general": {
+      "items": "{{ count }} produtos",
+      "empty": "Nenhum produto encontrado",
+      "filter": "Filtrar",
+      "sort": "Ordenar",
+      "clear_all": "Limpar tudo",
+      "apply": "Aplicar"
+    },
+    "sorting": {
+      "title": "Ordenar por",
+      "featured": "Em destaque",
+      "best_selling": "Mais vendidos",
+      "az": "A-Z",
+      "za": "Z-A",
+      "price_ascending": "Preço: menor para maior",
+      "price_descending": "Preço: maior para menor",
+      "date_ascending": "Data: antigo para recente",
+      "date_descending": "Data: recente para antigo"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "O seu carrinho",
+      "empty": "O carrinho está vazio",
+      "continue_shopping": "Continuar a comprar",
+      "subtotal": "Subtotal",
+      "checkout": "Finalizar compra",
+      "note": "Nota do pedido",
+      "remove": "Remover",
+      "update": "Atualizar",
+      "free_shipping_remaining": "Faltam {{ amount }} para portes grátis",
+      "free_shipping_achieved": "Portes grátis desbloqueados!"
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Introduza o seu email",
+    "submit": "Subscrever",
+    "success": "Obrigado pela subscrição!"
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Ler mais",
+      "back_to_blog": "Voltar ao blog"
+    }
+  },
+  "404": {
+    "title": "Página não encontrada",
+    "subtext": "A página que procura não existe.",
+    "button": "Voltar ao início"
+  },
+  "search": {
+    "no_results": "Sem resultados para \"{{ terms }}\"",
+    "results_count": "{{ count }} resultados"
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Cartão oferta — {{ value }}"
+    }
+  }
+}

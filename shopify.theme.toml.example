@@ -1,0 +1,8 @@
+# Copia para shopify.theme.toml (não vai para o GitHub — está no .gitignore)
+#   cp shopify.theme.toml.example shopify.theme.toml
+#
+# Depois de shopify auth login, o CLI preenche o resto.
+
+[environments.development]
+store = "7finh9-nq.myshopify.com"
+theme = "201084272978"

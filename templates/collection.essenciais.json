@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Guarda-roupa base",
+        "heading": "Essenciais",
+        "description": "O núcleo APEX — básicos premium para combinar com tudo, todos os dias.",
+        "show_catalog_link": true,
+        "show_type_filters": true,
+        "products_per_page": 12
+      },
+      "blocks": {
+        "type_hoodie": { "type": "product_type", "settings": { "label": "Hoodies", "type_value": "Hoodie" } },
+        "type_tshirt": { "type": "product_type", "settings": { "label": "T-shirts", "type_value": "T-Shirt" } },
+        "type_pants": { "type": "product_type", "settings": { "label": "Calças", "type_value": "Pants" } },
+        "type_top": { "type": "product_type", "settings": { "label": "Camisolas", "type_value": "Top" } }
+      },
+      "block_order": ["type_hoodie", "type_tshirt", "type_pants", "type_top"]
+    }
+  },
+  "order": ["main"]
+}

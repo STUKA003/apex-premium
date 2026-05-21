@@ -1,0 +1,13 @@
+<section class="section">
+  <div class="page-width" style="max-width:400px;margin:0 auto">
+    <h1 class="section__heading text-center" style="margin-bottom:2rem">Create account</h1>
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+      <label style="display:block;margin-bottom:1rem">First name<input type="text" name="customer[first_name]" style="width:100%;padding:.75rem;margin-top:.35rem;border:1px solid var(--color-border);border-radius:var(--radius)"></label>
+      <label style="display:block;margin-bottom:1rem">Last name<input type="text" name="customer[last_name]" style="width:100%;padding:.75rem;margin-top:.35rem;border:1px solid var(--color-border);border-radius:var(--radius)"></label>
+      <label style="display:block;margin-bottom:1rem">Email<input type="email" name="customer[email]" style="width:100%;padding:.75rem;margin-top:.35rem;border:1px solid var(--color-border);border-radius:var(--radius)"></label>
+      <label style="display:block;margin-bottom:1.5rem">Password<input type="password" name="customer[password]" style="width:100%;padding:.75rem;margin-top:.35rem;border:1px solid var(--color-border);border-radius:var(--radius)"></label>
+      <button type="submit" class="btn btn--primary btn--full">Create</button>
+    {% endform %}
+  </div>
+</section>

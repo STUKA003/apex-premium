@@ -1,0 +1,49 @@
+{%- liquid
+  assign hide_variant_picker = false
+  if product.has_only_default_variant
+    assign hide_variant_picker = true
+  elsif product.options.size == 1
+    assign lone_option = product.options_with_values.first
+    assign lone_name = lone_option.name | downcase
+    if lone_name == 'default' or lone_name == 'title'
+      if lone_option.values.size == 1
+        assign lone_value = lone_option.values.first | downcase
+        if lone_value == 'default title'
+          assign hide_variant_picker = true
+        endif
+      endif
+    endif
+  endif
+-%}
+{%- unless hide_variant_picker -%}
+  <variant-picker class="variant-picker" data-variant-picker>
+    {%- for option in product.options_with_values -%}
+      <fieldset class="variant-picker__option">
+        <legend class="variant-picker__label">{{ option.name }}</legend>
+        <div class="variant-picker__values variant-picker__values--{{ option.name | handle }}">
+          {%- for value in option.values -%}
+            {%- assign option_disabled = true -%}
+            {%- for variant in product.variants -%}
+              {%- if variant.available and variant[option.name] == value -%}
+                {%- assign option_disabled = false -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+            <label class="variant-picker__value{% if option.selected_value == value %} is-selected{% endif %}{% if option_disabled %} is-disabled{% endif %}">
+              <input
+                type="radio"
+                name="options[{{ option.name | escape }}]"
+                value="{{ value | escape }}"
+                {% if option.selected_value == value %}checked{% endif %}
+                data-option-input
+                data-option-index="{{ forloop.parentloop.index0 }}"
+              >
+              <span>{{ value }}</span>
+            </label>
+          {%- endfor -%}
+        </div>
+      </fieldset>
+    {%- endfor -%}
+    <script type="application/json" data-variant-json>{{ product.variants | json }}</script>
+  </variant-picker>
+{%- endunless -%}

@@ -1,0 +1,15 @@
+<section class="section text-center" style="min-height:60vh;display:flex;align-items:center;justify-content:center">
+  <div class="page-width">
+    <h1 class="section__heading" style="font-size:clamp(4rem,15vw,8rem);margin-bottom:1rem">404</h1>
+    <p class="section__subheading">{{ '404.subtext' | t }}</p>
+    <a href="{{ routes.root_url }}" class="btn btn--primary mt-2">{{ '404.button' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "tag": "section",
+  "class": "section-main-404"
+}
+{% endschema %}

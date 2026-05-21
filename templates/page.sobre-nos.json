@@ -1,0 +1,13 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "heading": "Sobre a loja",
+        "text": "<p>Somos uma loja online focada em tecnologia, informática, cozinha e utilidades para casa. Escolhemos produtos úteis e em tendência, com descrições claras e preços transparentes.</p><p>O nosso compromisso é uma experiência de compra simples: catálogo organizado por departamentos, envio na União Europeia e apoio ao cliente em português.</p>",
+        "show_image": false
+      }
+    }
+  },
+  "order": ["main"]
+}

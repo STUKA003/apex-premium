@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Departamento",
+        "heading": "Tecnologia",
+        "description": "Gadgets, áudio, wearables e acessórios tech em tendência.",
+        "show_catalog_link": true,
+        "show_type_filters": false,
+        "products_per_page": 16
+      }
+    }
+  },
+  "order": ["main"]
+}

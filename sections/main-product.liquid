@@ -1,0 +1,220 @@
+<section class="product section" data-section-id="{{ section.id }}">
+  <div class="page-width">
+    <div class="product__grid">
+      <div class="product__gallery" data-product-gallery data-zoom="{{ settings.product_enable_zoom }}">
+        <div class="product__main-image">
+          {%- assign featured = product.selected_or_first_available_variant.featured_media | default: product.featured_media -%}
+          {%- if featured -%}
+            <img
+              data-gallery-main
+              src="{{ featured | image_url: width: 1200 }}"
+              srcset="{{ featured | image_url: width: 600 }} 600w, {{ featured | image_url: width: 1200 }} 1200w"
+              alt="{{ featured.alt | escape }}"
+              width="1200"
+              height="{{ 1200 | divided_by: featured.aspect_ratio | round }}"
+              loading="eager"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag }}
+          {%- endif -%}
+        </div>
+        {%- if product.media.size > 1 -%}
+          <div class="product__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="product__thumb{% if forloop.first %} is-active{% endif %}"
+                data-gallery-thumb
+                data-src="{{ media | image_url: width: 1200 }}"
+                data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 1200 }} 1200w"
+              >
+                <img src="{{ media.preview_image | image_url: width: 120 }}" alt="" width="72" height="72" loading="lazy">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product__info">
+        {%- if settings.product_show_vendor -%}
+          <p style="font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--color-text-secondary)">{{ product.vendor }}</p>
+        {%- endif -%}
+        <h1 class="product__title">{{ product.title }}</h1>
+        <div class="product__price" data-product-price>
+          {% render 'price', product: product %}
+        </div>
+
+        {%- if product.description != blank -%}
+          <div class="product__description rte">
+            {{ product.description }}
+          </div>
+        {%- endif -%}
+
+        {%- if settings.product_show_stock -%}
+          {%- assign v = product.selected_or_first_available_variant -%}
+          <p class="product__stock mt-1" style="font-size:.85rem;color:var(--color-text-secondary)">
+            {%- if v.available -%}
+              {%- if v.inventory_management and v.inventory_quantity <= 5 and v.inventory_quantity > 0 -%}
+                {{ 'products.product.low_stock' | t: count: v.inventory_quantity }}
+              {%- else -%}
+                {{ 'products.product.in_stock' | t }}
+              {%- endif -%}
+            {%- else -%}
+              {{ 'products.product.out_of_stock' | t }}
+            {%- endif -%}
+          </p>
+        {%- endif -%}
+
+        {%- if settings.product_show_urgency -%}
+          <p class="mt-1" style="color:var(--color-sale);font-size:.85rem;font-weight:500">{{ settings.product_urgency_text }}</p>
+        {%- endif -%}
+
+        {%- form 'product', product, data-product-form: '' -%}
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          {% render 'variant-picker', product: product %}
+
+          <div class="product__atc">
+            <div class="quantity-selector" data-quantity-selector>
+              <button type="button" class="quantity-selector__btn" data-qty-minus>{% render 'icon', icon: 'minus', size: 14 %}</button>
+              <input type="number" name="quantity" value="1" min="1" data-qty-input>
+              <button type="button" class="quantity-selector__btn" data-qty-plus>{% render 'icon', icon: 'plus', size: 14 %}</button>
+            </div>
+            <button
+              type="submit"
+              name="add"
+              class="btn btn--primary"
+              data-add-text="{{ 'products.product.add_to_cart' | t }}"
+              {% unless product.selected_or_first_available_variant.available %}disabled{% endunless %}
+            >
+              {%- if product.selected_or_first_available_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+          {{ form | payment_button }}
+        {%- endform -%}
+
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'accordion' -%}
+              <div class="faq__item mt-2" data-faq-item {{ block.shopify_attributes }}>
+                <button type="button" class="faq__question" data-faq-trigger>{{ block.settings.title }} {% render 'icon', icon: 'chevron-down', size: 16 %}</button>
+                <div class="faq__answer">{{ block.settings.content }}</div>
+              </div>
+            {%- when 'trust' -%}
+              <div class="flex gap-1 mt-2" style="flex-wrap:wrap" {{ block.shopify_attributes }}>
+                {%- if block.settings.badge_1 != blank -%}<span style="font-size:.8rem;padding:.5rem 1rem;background:var(--color-background-secondary);border-radius:var(--radius)">{{ block.settings.badge_1 }}</span>{%- endif -%}
+                {%- if block.settings.badge_2 != blank -%}<span style="font-size:.8rem;padding:.5rem 1rem;background:var(--color-background-secondary);border-radius:var(--radius)">{{ block.settings.badge_2 }}</span>{%- endif -%}
+                {%- if block.settings.badge_3 != blank -%}<span style="font-size:.8rem;padding:.5rem 1rem;background:var(--color-background-secondary);border-radius:var(--radius)">{{ block.settings.badge_3 }}</span>{%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_related -%}
+      <div class="mt-2 section">
+        <h2 class="section__heading">{{ section.settings.related_heading }}</h2>
+        <div class="grid grid--4 mt-2">
+          {%- assign related = product.collections.first.products | where_exp: 'p', 'p.id != product.id' -%}
+          {%- for p in related limit: 4 -%}
+            {% render 'product-card', product: p %}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{%- if settings.product_sticky_atc -%}
+<div class="sticky-atc" data-sticky-atc>
+  <div>
+    <p style="font-weight:600;font-size:.9rem">{{ product.title | truncate: 40 }}</p>
+    {% render 'price', product: product %}
+  </div>
+  <button type="button" class="btn btn--primary btn--sm" data-sticky-atc-btn>{{ 'products.product.add_to_cart' | t }}</button>
+</div>
+{%- endif -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": {{ product.title | json }},
+  "description": {{ product.description | strip_html | truncate: 250 | json }},
+  "image": [{% for m in product.media %}{{ m | image_url: width: 1200 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}{% endfor %}],
+  "offers": {
+    "@type": "Offer",
+    "price": "{{ product.selected_or_first_available_variant.price | money_without_currency }}",
+    "priceCurrency": {{ cart.currency.iso_code | json }},
+    "availability": "{% if product.available %}https://schema.org/InStock{% else %}https://schema.org/OutOfStock{% endif %}"
+  }
+}
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "section",
+  "class": "section-main-product",
+  "blocks": [
+    {
+      "type": "accordion",
+      "name": "Accordion",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust badges",
+      "settings": [
+        {
+          "type": "text",
+          "id": "badge_1",
+          "default": "Free returns",
+          "label": "Badge 1"
+        },
+        {
+          "type": "text",
+          "id": "badge_2",
+          "default": "Secure checkout",
+          "label": "Badge 2"
+        },
+        {
+          "type": "text",
+          "id": "badge_3",
+          "default": "Fast shipping",
+          "label": "Badge 3"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related products",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Related heading",
+      "default": "You may also like"
+    }
+  ]
+}
+{% endschema %}

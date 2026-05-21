@@ -1,0 +1,424 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Apex Market",
+    "theme_version": "2.1.0",
+    "theme_author": "Apex Premium",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Brand colors"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_background_secondary",
+        "label": "Secondary background",
+        "default": "#f5f5f7"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text",
+        "default": "#1d1d1f"
+      },
+      {
+        "type": "color",
+        "id": "color_text_secondary",
+        "label": "Secondary text",
+        "default": "#6e6e73"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Accent",
+        "default": "#0f62fe"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "Accent text",
+        "default": "#ffffff"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Borders",
+        "default": "#e5e5ea"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "Sale badge",
+        "default": "#ff3b30"
+      },
+      {
+        "type": "header",
+        "content": "Dark mode"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_dark_mode",
+        "label": "Enable dark mode toggle",
+        "default": true
+      },
+      {
+        "type": "color",
+        "id": "color_dark_background",
+        "label": "Dark background",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "color_dark_text",
+        "label": "Dark text",
+        "default": "#f5f5f7"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_heading_scale",
+        "min": 80,
+        "max": 150,
+        "step": 5,
+        "unit": "%",
+        "label": "Heading scale",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "helvetica_n4"
+      },
+      {
+        "type": "range",
+        "id": "font_body_scale",
+        "min": 80,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Body scale",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 50,
+        "unit": "px",
+        "label": "Page width",
+        "default": 1400
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 40,
+        "max": 120,
+        "step": 10,
+        "unit": "px",
+        "label": "Section spacing",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "border_radius",
+        "min": 0,
+        "max": 24,
+        "step": 2,
+        "unit": "px",
+        "label": "Border radius",
+        "default": 8
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_glassmorphism",
+        "label": "Enable glassmorphism effects",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_animations",
+        "label": "Enable scroll reveal animations",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_smooth_scroll",
+        "label": "Enable smooth scrolling",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_cursor_effects",
+        "label": "Enable subtle cursor effects",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_loading_screen",
+        "label": "Enable loading screen",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Header",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 50,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "label": "Logo width",
+        "default": 120
+      },
+      {
+        "type": "checkbox",
+        "id": "header_sticky",
+        "label": "Sticky header",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "header_transparent",
+        "label": "Transparent on homepage",
+        "default": true
+      },
+      {
+        "type": "link_list",
+        "id": "menu_main",
+        "label": "Main menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_mega_menu",
+        "label": "Enable mega menu",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_search",
+        "label": "Enable search",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          { "value": "drawer", "label": "Drawer" },
+          { "value": "page", "label": "Page" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_free_shipping",
+        "label": "Show free shipping progress",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "cart_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "default": "100",
+        "info": "Amount in store currency without symbols"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_upsells",
+        "label": "Show cart upsells",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_upsell_collection",
+        "label": "Upsell collection"
+      }
+    ]
+  },
+  {
+    "name": "Product",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "product_show_vendor",
+        "label": "Show vendor",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_stock",
+        "label": "Show stock indicator",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_urgency",
+        "label": "Show urgency message",
+        "default": false
+      },
+      {
+        "type": "text",
+        "id": "product_urgency_text",
+        "label": "Urgency message",
+        "default": "Only a few left in stock!"
+      },
+      {
+        "type": "checkbox",
+        "id": "product_sticky_atc",
+        "label": "Sticky add to cart",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_enable_zoom",
+        "label": "Enable image zoom",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Catálogo",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Coleções automáticas por tag: tecnologia, informatica, cozinha, casa, novidades. Cria-as no Admin ou com demo/setup-categorias.py."
+      },
+      {
+        "type": "text",
+        "id": "catalog_collection_handles",
+        "label": "Handles das coleções (separados por vírgula)",
+        "default": "tecnologia,informatica,cozinha,casa,novidades"
+      },
+      {
+        "type": "text",
+        "id": "store_tagline",
+        "label": "Tagline da loja",
+        "default": "Tecnologia, informática, cozinha e utilidades com envio na UE."
+      }
+    ]
+  },
+  {
+    "name": "Collection",
+    "settings": [
+      {
+        "type": "select",
+        "id": "collection_layout",
+        "label": "Default layout",
+        "options": [
+          { "value": "grid", "label": "Grid" },
+          { "value": "list", "label": "List" }
+        ],
+        "default": "grid"
+      },
+      {
+        "type": "range",
+        "id": "collection_products_per_page",
+        "min": 8,
+        "max": 48,
+        "step": 4,
+        "label": "Products per page",
+        "default": 16
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_enable_filters",
+        "label": "Enable filters",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_enable_quick_add",
+        "label": "Enable quick add",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "collection_infinite_scroll",
+        "label": "Infinite scroll",
+        "default": false
+      }
+    ]
+  },
+  {
+    "name": "Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_twitter",
+        "label": "Twitter/X URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

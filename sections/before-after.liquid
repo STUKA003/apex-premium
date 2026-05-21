@@ -1,0 +1,48 @@
+<section class="section"><div class="page-width">
+  <div class="section__header"><h2 class="section__heading">{{ section.settings.heading }}</h2></div>
+  <div class="before-after" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+    <div><p style="margin-bottom:.5rem;font-weight:600">{{ section.settings.label_before }}</p>{% if section.settings.image_before != blank %}<img src="{{ section.settings.image_before | image_url: width: 700 }}" alt="" style="border-radius:var(--radius);width:100%">{% else %}<img src="{% render 'demo-fallback-image', id: 'before' %}" alt="" style="border-radius:var(--radius);width:100%">{% endif %}</div>
+    <div><p style="margin-bottom:.5rem;font-weight:600">{{ section.settings.label_after }}</p>{% if section.settings.image_after != blank %}<img src="{{ section.settings.image_after | image_url: width: 700 }}" alt="" style="border-radius:var(--radius);width:100%">{% else %}<img src="{% render 'demo-fallback-image', id: 'after' %}" alt="" style="border-radius:var(--radius);width:100%">{% endif %}</div>
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "Before / After",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See the difference"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "default": "Before",
+      "label": "Label Before"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "Before image"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "default": "After",
+      "label": "Label After"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "After image"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / After"
+    }
+  ]
+}
+{% endschema %}

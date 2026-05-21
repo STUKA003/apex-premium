@@ -1,0 +1,116 @@
+{%- liquid
+  assign catalog_url = pages['catalogo'].url | default: routes.collections_url
+  assign has_menu_blocks = false
+  for block in section.blocks
+    if block.type == 'menu' and block.settings.menu != blank and linklists[block.settings.menu].links.size > 0
+      assign has_menu_blocks = true
+      break
+    endif
+  endfor
+-%}
+
+<footer class="footer section">
+  <div class="page-width">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        {%- if section.settings.logo != blank -%}
+          <img src="{{ section.settings.logo | image_url: width: 140 }}" alt="{{ shop.name }}" width="140" loading="lazy">
+        {%- else -%}
+          {% render 'logo-mark', width: 120 %}
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="footer__description">{{ section.settings.description }}</p>
+        {%- endif -%}
+        {%- if section.settings.show_newsletter -%}
+          {% form 'customer', class: 'footer__newsletter' %}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="email" name="contact[email]" placeholder="{{ 'newsletter.placeholder' | t }}" required autocomplete="email">
+            <button type="submit" class="btn btn--primary btn--sm">{{ 'newsletter.submit' | t }}</button>
+          {% endform %}
+        {%- endif -%}
+      </div>
+
+      {%- if has_menu_blocks -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'menu' and block.settings.menu != blank -%}
+            <div {{ block.shopify_attributes }}>
+              <p class="footer__menu-title">{{ block.settings.title }}</p>
+              <ul class="footer__menu">
+                {%- for link in linklists[block.settings.menu].links -%}
+                  <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      {%- else -%}
+        <div class="footer__col">
+          <p class="footer__menu-title">{{ 'footer.shop_title' | t }}</p>
+          <ul class="footer__menu">
+            <li><a href="{{ catalog_url }}">{{ 'catalog.all' | t }}</a></li>
+            <li><a href="{% render 'catalog-collection-link', collection: collections['tecnologia'], catalog_url: catalog_url %}">{{ 'footer.link_tech' | t }}</a></li>
+            <li><a href="{% render 'catalog-collection-link', collection: collections['informatica'], catalog_url: catalog_url %}">{{ 'footer.link_informatica' | t }}</a></li>
+            <li><a href="{% render 'catalog-collection-link', collection: collections['cozinha'], catalog_url: catalog_url %}">{{ 'footer.link_kitchen' | t }}</a></li>
+            <li><a href="{% render 'catalog-collection-link', collection: collections['casa'], catalog_url: catalog_url %}">{{ 'footer.link_home' | t }}</a></li>
+            <li><a href="{% render 'catalog-collection-link', collection: collections['novidades'], catalog_url: catalog_url %}">{{ 'footer.link_new' | t }}</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <p class="footer__menu-title">{{ 'footer.info_title' | t }}</p>
+          <ul class="footer__menu">
+            <li><a href="{{ pages['sobre-nos'].url }}">{{ 'footer.link_about' | t }}</a></li>
+            <li><a href="{{ pages['contacto'].url }}">{{ 'footer.link_contact' | t }}</a></li>
+            <li><a href="{{ routes.search_url }}">{{ 'general.search' | t }}</a></li>
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. {{ powered_by_link }}</p>
+      {%- if section.settings.show_payment_icons -%}
+        <div class="footer__payments">
+          {%- for type in shop.enabled_payment_types -%}
+            {{ type | payment_type_svg_tag }}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="footer__social">
+        {%- if settings.social_instagram != blank -%}
+          <a href="{{ settings.social_instagram }}" class="btn-icon" aria-label="Instagram" rel="noopener">
+            {% render 'icon', icon: 'instagram', size: 20 %}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Tecnologia, informática, cozinha e utilidades — seleção pensada para o dia a dia, com envio na UE."
+    },
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Links" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ]
+}
+{% endschema %}

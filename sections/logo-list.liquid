@@ -1,0 +1,8 @@
+<section class="section section--tight"><div class="page-width">
+  <div style="display:flex;flex-wrap:wrap;gap:3rem;align-items:center;justify-content:center;opacity:.6">
+    {% for block in section.blocks %}
+      {% if block.settings.image %}<img src="{{ block.settings.image | image_url: width: 120 }}" alt="{{ block.settings.image.alt }}" height="32" loading="lazy" {{ block.shopify_attributes }}>{% endif %}
+    {% endfor %}
+  </div>
+</div></section>
+{% schema %}{"name":"Logo list","tag":"section","blocks":[{"type":"logo","name":"Logo","settings":[{"type":"image_picker","id":"image","label":"Logo"}]}],"presets":[{"name":"Logo list","blocks":[{"type":"logo"},{"type":"logo"},{"type":"logo"},{"type":"logo"}]}]}{% endschema %}

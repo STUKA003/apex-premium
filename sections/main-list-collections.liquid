@@ -1,0 +1,57 @@
+{%- liquid
+  assign showcase_handles = settings.catalog_collection_handles | default: 'tecnologia,informatica,cozinha,casa,novidades' | strip | split: ','
+-%}
+<section class="section">
+  <div class="page-width">
+    <header class="text-center" style="margin-bottom:3rem">
+      <p class="catalog-page__eyebrow" style="color:var(--color-text-secondary)">{{ 'catalog.nav_label' | t }}</p>
+      <h1 class="section__heading">{{ section.settings.heading | default: 'Coleções' }}</h1>
+      {%- if section.settings.description != blank -%}
+        <p class="section__subheading" style="margin-top:.75rem">{{ section.settings.description }}</p>
+      {%- endif -%}
+      <a href="{{ pages['catalogo'].url }}" class="btn btn--primary mt-2">
+        {{ 'catalog.all' | t }}
+      </a>
+    </header>
+    <div class="grid grid--3">
+      {%- for handle in showcase_handles -%}
+        {%- assign collection = collections[handle] -%}
+        {%- if collection == blank -%}
+          {%- continue -%}
+        {%- endif -%}
+        <a href="{{ collection.url }}" class="collection-card">
+          {%- if collection.featured_image != blank -%}
+            <img src="{{ collection.featured_image | image_url: width: 600 }}" alt="{{ collection.title | escape }}" loading="lazy">
+          {%- elsif collection.products.first.featured_image != blank -%}
+            <img src="{{ collection.products.first.featured_image | image_url: width: 600 }}" alt="" loading="lazy">
+          {%- else -%}
+            {%- capture demo_cat_id -%}category-{{ forloop.index }}{%- endcapture -%}
+            <img src="{% render 'demo-fallback-image', id: demo_cat_id %}" alt="" loading="lazy">
+          {%- endif -%}
+          <span>{{ collection.title }} · {{ collection.products_count }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista de coleções",
+  "tag": "section",
+  "class": "section-main-list-collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Coleções"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descrição"
+    }
+  ]
+}
+{% endschema %}

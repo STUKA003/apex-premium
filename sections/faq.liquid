@@ -1,0 +1,59 @@
+<section class="section"><div class="page-width" style="max-width:720px;margin:0 auto">
+  <h2 class="section__heading text-center" style="margin-bottom:2rem">{{ section.settings.heading }}</h2>
+  <div class="faq">
+    {% for block in section.blocks %}
+      <div class="faq__item" data-faq-item {{ block.shopify_attributes }}>
+        <button type="button" class="faq__question" data-faq-trigger>{{ block.settings.question }} <span class="faq__icon">{% render 'icon', icon: 'chevron-down', size: 18 %}</span></button>
+        <div class="faq__answer">{{ block.settings.answer }}</div>
+      </div>
+    {% endfor %}
+  </div>
+</div></section>
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "FAQ",
+      "label": "Heading"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        },
+        {
+          "type": "question"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

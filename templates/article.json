@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "alignment": "left",
+        "content_width": 700
+      }
+    }
+  },
+  "order": ["main"]
+}

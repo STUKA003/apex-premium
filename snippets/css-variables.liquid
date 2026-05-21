@@ -1,0 +1,112 @@
+{%- liquid
+  assign heading_font = settings.font_heading
+  assign body_font = settings.font_body
+-%}
+<style>
+  :root {
+    --color-background: {{ settings.color_background }};
+    --color-background-secondary: {{ settings.color_background_secondary }};
+    --color-text: {{ settings.color_text }};
+    --color-text-secondary: {{ settings.color_text_secondary }};
+    --color-accent: {{ settings.color_accent }};
+    --color-accent-text: {{ settings.color_accent_text }};
+    --color-border: {{ settings.color_border }};
+    --color-sale: {{ settings.color_sale }};
+    --color-dark-background: {{ settings.color_dark_background }};
+    --color-dark-text: {{ settings.color_dark_text }};
+    --page-width: {{ settings.page_width }}px;
+    --section-spacing: {{ settings.section_spacing }}px;
+    --radius: {{ settings.border_radius }}px;
+    --font-heading-scale: {{ settings.font_heading_scale | divided_by: 100.0 }};
+    --font-body-scale: {{ settings.font_body_scale | divided_by: 100.0 }};
+    --header-height: 72px;
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    --glass-bg: rgba(255,255,255,0.72);
+    --glass-border: rgba(255,255,255,0.2);
+    --header-surface-glass: rgba(255, 255, 255, 0.94);
+    --header-fg-on-hero: #f8fafc;
+  }
+
+  [data-theme="dark"] {
+    --color-background: {{ settings.color_dark_background }};
+    --color-text: {{ settings.color_dark_text }};
+    --color-background-secondary: #1e293b;
+    --color-text-secondary: #94a3b8;
+    --color-border: #334155;
+    --color-accent: #818cf8;
+    --color-accent-text: #0f172a;
+    --glass-bg: rgba(15, 23, 42, 0.88);
+    --glass-border: rgba(148, 163, 184, 0.12);
+    --header-surface-glass: rgba(15, 23, 42, 0.96);
+    --header-fg-on-hero: #f8fafc;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 4px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 12px 48px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Header escuro — inline para não depender de cache do CSS antigo */
+  html[data-theme="dark"] .header:not(.header--transparent) .header__inner,
+  html[data-theme="dark"] .header.is-scrolled .header__inner,
+  html[data-theme="dark"] .header--transparent.is-scrolled .header__inner {
+    background: var(--header-surface-glass) !important;
+    color: var(--color-text) !important;
+    border-bottom-color: var(--color-border) !important;
+  }
+
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .header__inner {
+    background: transparent !important;
+    border-bottom-color: transparent !important;
+  }
+
+  html[data-theme="dark"] .header .header__nav-link,
+  html[data-theme="dark"] .header .header__logo,
+  html[data-theme="dark"] .header .header__menu-toggle,
+  html[data-theme="dark"] .header .header__actions .btn-icon,
+  html[data-theme="dark"] .header .site-logo__name {
+    color: var(--color-text);
+  }
+
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .header__nav-link,
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .header__logo,
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .header__menu-toggle,
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .header__actions .btn-icon,
+  html[data-theme="dark"] .header--transparent:not(.is-scrolled) .site-logo__name {
+    color: var(--header-fg-on-hero);
+  }
+
+  html[data-theme="dark"] .header .btn-icon:hover {
+    background: var(--color-background-secondary);
+  }
+
+  {% if settings.enable_glassmorphism %}
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+  {% endif %}
+</style>
+
+{{ heading_font | font_face: font_display: 'swap' }}
+{{ body_font | font_face: font_display: 'swap' }}
+
+<style>
+  body {
+    font-family: {{ body_font.family }}, {{ body_font.fallback_families }};
+    font-weight: {{ body_font.weight }};
+    font-style: {{ body_font.style }};
+    font-size: calc(1rem * var(--font-body-scale));
+  }
+  h1, h2, h3, h4, h5, h6,
+  .h1, .h2, .h3, .h4, .h5, .h6 {
+    font-family: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    font-weight: {{ heading_font.weight }};
+    font-style: {{ heading_font.style }};
+  }
+</style>

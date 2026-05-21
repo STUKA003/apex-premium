@@ -1,0 +1,33 @@
+# Segredos e config local
+.env
+.env.*
+!.env.example
+!.env.*.example
+demo/.env
+
+# Shopify CLI (sessão local — recrias com shopify auth login)
+.shopify/
+shopify.theme.toml
+
+# macOS / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (se instalares ferramentas auxiliares)
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Python (scripts demo)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Builds / ZIPs gerados localmente
+*.zip
+!demo/import-produtos.csv

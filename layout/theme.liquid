@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" data-theme="light" data-apex-build="20260523-header-fix2">
+<head>
+  {%- if settings.enable_dark_mode -%}
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('apex-theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+  {%- endif -%}
+  {% render 'meta-tags' %}
+  {% render 'css-variables' %}
+  {{ 'base.css' | asset_url | stylesheet_tag }}
+  {{ 'store-theme.css' | asset_url | stylesheet_tag }}
+  {{ content_for_header }}
+  {% render 'schema-organization' %}
+</head>
+<body
+  class="template-{{ template.name }}{% if settings.enable_cursor_effects %} cursor-effects{% endif %}"
+  data-cursor-effects="{{ settings.enable_cursor_effects }}"
+>
+  <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {% render 'loading-screen' %}
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" class="main-content" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% render 'cart-drawer' %}
+  {% render 'search-modal' %}
+
+  <script>
+    window.Shopify = window.Shopify || {};
+    window.Shopify.routes = {
+      root: '{{ routes.root_url }}',
+      cart_add: '{{ routes.cart_add_url }}',
+      cart_change: '{{ routes.cart_change_url }}',
+      cart_update: '{{ routes.cart_update_url }}'
+    };
+    window.themeSettings = {
+      cartThreshold: {{ settings.cart_free_shipping_threshold | default: 100 | json }},
+      moneyFormat: {{ shop.money_format | json }}
+    };
+  </script>
+  <script src="{{ 'theme.js' | asset_url }}" defer></script>
+</body>
+</html>

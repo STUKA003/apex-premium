@@ -1,0 +1,40 @@
+<section class="section" style="background:var(--color-background-secondary)"><div class="page-width text-center">
+  <h2 class="section__heading">{{ section.settings.heading }}</h2>
+  <div data-countdown data-end="{{ section.settings.end_date }}" style="display:flex;gap:1.5rem;justify-content:center;margin-top:2rem;font-size:2rem;font-weight:600;font-variant-numeric:tabular-nums"></div>
+  {% if section.settings.button_label != blank %}<a href="{{ section.settings.button_link }}" class="btn btn--primary mt-2">{{ section.settings.button_label }}</a>{% endif %}
+</div></section>
+{% schema %}
+{
+  "name": "Countdown",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Limited offer",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date (YYYY-MM-DD)",
+      "default": "2026-12-31"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown"
+    }
+  ]
+}
+{% endschema %}

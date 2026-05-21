@@ -1,0 +1,16 @@
+{%- comment -%}
+  URL do catálogo com filtro de coleção (?col=handle).
+  Parâmetros: collection (objeto coleção), catalog_url (opcional)
+{%- endcomment -%}
+{%- liquid
+  assign base = catalog_url
+  if base == blank
+    assign catalog_page = pages['catalogo']
+    assign base = catalog_page.url | default: routes.collections_url
+  endif
+  if collection != blank and collection.handle != blank
+    echo base | append: '?col=' | append: collection.handle
+  else
+    echo base
+  endif
+-%}

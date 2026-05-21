@@ -1,0 +1,30 @@
+{%- comment -%}
+  Barra do catálogo: contagem, filtros, ordenação.
+  Requer: section, product_count, show_sort (boolean). catalog é opcional.
+{%- endcomment -%}
+<div class="catalog-bar" data-catalog-bar aria-live="polite">
+  <p class="catalog-bar__count">
+    <span class="catalog-bar__count-num">{{ product_count }}</span>
+    {{ 'catalog.items_label' | t }}
+  </p>
+  <div class="catalog-bar__actions">
+    {%- if section.settings.show_filters and settings.collection_enable_filters and catalog != blank and catalog.filters.size > 0 -%}
+      <button type="button" class="catalog-bar__btn" data-filter-toggle aria-expanded="false">
+        {% render 'icon', icon: 'filter', size: 18 %}
+        <span>{{ 'collections.general.filter' | t }}</span>
+      </button>
+    {%- endif -%}
+    {%- if show_sort and catalog != blank and catalog.sort_options.size > 0 -%}
+      <div class="catalog-bar__sort-wrap">
+        <label for="CatalogSort-{{ section.id }}" class="visually-hidden">{{ 'collections.general.sort' | t }}</label>
+        <select id="CatalogSort-{{ section.id }}" class="catalog-bar__sort" data-catalog-sort>
+          {%- for option in catalog.sort_options -%}
+            <option value="{{ catalog.url }}?sort_by={{ option.value }}" {% if catalog.sort_by == option.value %}selected{% endif %}>
+              {{ option.name }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

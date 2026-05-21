@@ -1,0 +1,162 @@
+{
+  "sections": {
+    "home_promo": {
+      "type": "promo-banner",
+      "settings": {
+        "text": "Envio na UE · Pagamento seguro — Explorar catálogo",
+        "link": "shopify://pages/catalogo"
+      }
+    },
+    "home_hero": {
+      "type": "hero",
+      "blocks": {
+        "p_tech": {
+          "type": "category_link",
+          "settings": {
+            "icon": "💻",
+            "label": "Tecnologia",
+            "collection": "tecnologia"
+          }
+        },
+        "p_info": {
+          "type": "category_link",
+          "settings": {
+            "icon": "🖥️",
+            "label": "Informática",
+            "collection": "informatica"
+          }
+        },
+        "p_coz": {
+          "type": "category_link",
+          "settings": {
+            "icon": "🍳",
+            "label": "Cozinha",
+            "collection": "cozinha"
+          }
+        },
+        "p_casa": {
+          "type": "category_link",
+          "settings": {
+            "icon": "🏠",
+            "label": "Casa",
+            "collection": "casa"
+          }
+        }
+      },
+      "block_order": ["p_tech", "p_info", "p_coz", "p_casa"],
+      "settings": {
+        "layout_style": "market",
+        "overlay": true,
+        "eyebrow": "Loja online · Portugal & Espanha",
+        "heading": "Tech, cozinha e casa num só lugar",
+        "text": "Gadgets, informática, utensílios e novidades para o dia a dia. Preços justos, site claro e entrega à porta.",
+        "button_label": "Ver catálogo",
+        "button_link": "shopify://pages/catalogo",
+        "button_label_2": "Novidades",
+        "button_link_2": "shopify://collections/novidades"
+      }
+    },
+    "home_marquee": {
+      "type": "marquee",
+      "blocks": {
+        "m1": { "type": "text", "settings": { "text": "Envio UE" } },
+        "m2": { "type": "text", "settings": { "text": "Gadgets & Tech" } },
+        "m3": { "type": "text", "settings": { "text": "Cozinha & Casa" } },
+        "m4": { "type": "text", "settings": { "text": "Pagamento Seguro" } },
+        "m5": { "type": "text", "settings": { "text": "Apoio em português" } }
+      },
+      "block_order": ["m1", "m2", "m3", "m4", "m5"],
+      "settings": {}
+    },
+    "home_featured": {
+      "type": "featured-collection",
+      "settings": {
+        "heading": "Novidades",
+        "description": "Os últimos artigos adicionados à loja",
+        "collection": "novidades",
+        "products_to_show": 8,
+        "columns": "4",
+        "show_view_all": true,
+        "view_all_label": "Ver todas as novidades"
+      }
+    },
+    "home_categories": {
+      "type": "collection-list",
+      "blocks": {
+        "c1": { "type": "collection", "settings": { "icon": "💻", "collection": "tecnologia", "title": "Tecnologia" } },
+        "c2": { "type": "collection", "settings": { "icon": "🖥️", "collection": "informatica", "title": "Informática" } },
+        "c3": { "type": "collection", "settings": { "icon": "🍳", "collection": "cozinha", "title": "Cozinha" } },
+        "c4": { "type": "collection", "settings": { "icon": "🏠", "collection": "casa", "title": "Casa & utilidades" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": { "heading": "Comprar por departamento", "columns": "4" }
+    },
+    "home_features": {
+      "type": "icon-features",
+      "blocks": {
+        "f1": { "type": "feature", "settings": { "icon": "check", "title": "Envio na UE", "text": "Entrega em Portugal e Espanha" } },
+        "f2": { "type": "feature", "settings": { "icon": "star", "title": "Seleção em tendência", "text": "Produtos úteis para tech e lar" } },
+        "f3": { "type": "feature", "settings": { "icon": "arrow-right", "title": "Devoluções 30 dias", "text": "Processo simples e transparente" } },
+        "f4": { "type": "feature", "settings": { "icon": "check", "title": "Pagamento seguro", "text": "Checkout protegido pela Shopify" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4"],
+      "settings": { "columns": "4" }
+    },
+    "home_image_text": {
+      "type": "image-with-text",
+      "settings": {
+        "layout": "image_left",
+        "heading": "Comprar devia ser simples",
+        "text": "<p>Organizámos o catálogo por departamentos para encontrares rápido o que precisas — desde acessórios tech até utensílios de cozinha.</p>",
+        "button_label": "Explorar departamentos",
+        "button_link": "shopify://pages/catalogo"
+      }
+    },
+    "home_testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "t1": { "type": "testimonial", "settings": { "quote": "Chegou rápido e o gadget funciona como esperado.", "author": "Miguel R.", "role": "Cliente verificado" } },
+        "t2": { "type": "testimonial", "settings": { "quote": "Comprei utensílios de cozinha e informática na mesma encomenda.", "author": "Ana S.", "role": "Cliente verificada" } },
+        "t3": { "type": "testimonial", "settings": { "quote": "Site claro, fácil de filtrar por categoria.", "author": "Pedro L.", "role": "Cliente verificado" } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "heading": "O que dizem os clientes" }
+    },
+    "home_reviews": {
+      "type": "reviews",
+      "settings": { "heading": "Confiança na compra", "rating": "4.8", "review_count": "Avaliações verificadas" }
+    },
+    "home_faq": {
+      "type": "faq",
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Quanto tempo demora o envio?", "answer": "<p>Em Portugal e Espanha, 3 a 10 dias úteis após expedição.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Os produtos têm garantia?", "answer": "<p>Sim. Garantia legal da UE em todos os artigos.</p>" } },
+        "q3": { "type": "question", "settings": { "question": "Como encontrar o que procuro?", "answer": "<p>Filtra por Tecnologia, Informática, Cozinha ou Casa.</p>" } },
+        "q4": { "type": "question", "settings": { "question": "Posso devolver?", "answer": "<p>Devoluções em 30 dias para artigos sem uso.</p>" } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": { "heading": "Perguntas frequentes" }
+    },
+    "home_newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "heading": "Novidades na tua caixa de entrada",
+        "text": "Lançamentos de tech, cozinha e gadgets — sem spam.",
+        "button_label": "Subscrever"
+      }
+    }
+  },
+  "order": [
+    "home_promo",
+    "home_hero",
+    "home_marquee",
+    "home_featured",
+    "home_categories",
+    "home_features",
+    "home_image_text",
+    "home_testimonials",
+    "home_reviews",
+    "home_faq",
+    "home_newsletter"
+  ]
+}

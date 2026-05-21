@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Contacto",
+        "text": "<p><strong>Email:</strong> hello@apexwear.com<br><strong>Horário:</strong> Seg–Sex, 9h–18h (GMT)<br><strong>Envios:</strong> Portugal, UE e internacional</p><p>Para devoluções ou questões sobre encomendas, inclui o número do pedido no email. Respondemos em até 24 horas.</p>",
+        "alignment": "left",
+        "content_width": 650
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "settings": { "heading": "Ajuda rápida" },
+      "blocks": {
+        "q1": { "type": "question", "settings": { "question": "Onde está a minha encomenda?", "answer": "<p>Usa o link de tracking no email de confirmação de envio.</p>" } },
+        "q2": { "type": "question", "settings": { "question": "Posso trocar o tamanho?", "answer": "<p>Sim, dentro de 30 dias. Contacta-nos com o número do pedido.</p>" } }
+      },
+      "block_order": ["q1", "q2"]
+    }
+  },
+  "order": ["main", "faq"]
+}

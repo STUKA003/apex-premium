@@ -1,0 +1,19 @@
+<span class="site-logo" style="--logo-width: {{ width | default: settings.logo_width | default: 130 }}px">
+  {%- if settings.logo != blank -%}
+    <img
+      src="{{ settings.logo | image_url: width: 400 }}"
+      alt="{{ shop.name | escape }}"
+      width="{{ width | default: settings.logo_width }}"
+      height="auto"
+      loading="{% if eager %}eager{% else %}lazy{% endif %}"
+      class="site-logo__img"
+    >
+  {%- else -%}
+    <span class="site-logo__mark" aria-hidden="true">
+      <img src="{{ 'logo-marketplace.svg' | asset_url }}" alt="" width="36" height="36" class="site-logo__icon">
+    </span>
+    <span class="site-logo__text">
+      <span class="site-logo__name">{{ shop.name }}</span>
+    </span>
+  {%- endif -%}
+</span>

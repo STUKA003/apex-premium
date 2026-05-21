@@ -1,0 +1,59 @@
+<section class="section icon-features-section">
+  <div class="page-width">
+    <div class="grid grid--{{ section.settings.columns }} icon-features__grid">
+      {% for block in section.blocks %}
+        <div class="icon-features__item" {{ block.shopify_attributes }}>
+          <div class="icon-features__icon">{% render 'icon', icon: block.settings.icon, size: 28 %}</div>
+          <h3 class="icon-features__title">{{ block.settings.title }}</h3>
+          <p class="icon-features__text">{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Icon features",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4",
+      "label": "Columns"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Feature",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "check", "label": "Check" },
+            { "value": "star", "label": "Star" },
+            { "value": "arrow-right", "label": "Arrow" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Title" },
+        { "type": "text", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Icon features",
+      "blocks": [{ "type": "feature" }, { "type": "feature" }, { "type": "feature" }, { "type": "feature" }]
+    }
+  ]
+}
+{% endschema %}

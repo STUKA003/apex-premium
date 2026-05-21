@@ -1,0 +1,53 @@
+<section class="section"><div class="page-width" style="max-width:{{ section.settings.content_width }}px;margin:0 auto;text-align:{{ section.settings.alignment }}">
+  {% if section.settings.heading != blank %}<h2 class="section__heading">{{ section.settings.heading }}</h2>{% endif %}
+  <div class="rte mt-1">{{ section.settings.text }}</div>
+</div></section>
+{% schema %}
+{
+  "name": "Rich text",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Content"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "center",
+          "label": "Center"
+        }
+      ],
+      "default": "center",
+      "label": "Alignment"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 400,
+      "max": 900,
+      "step": 50,
+      "default": 700,
+      "unit": "px",
+      "label": "Width"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Rich text"
+    }
+  ]
+}
+{% endschema %}

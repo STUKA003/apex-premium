@@ -1,0 +1,145 @@
+{{ 'catalog.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign catalog_page = pages['catalogo']
+  assign catalog_page_url = catalog_page.url | default: page.url
+  assign active_tipo = request.params.tipo | default: ''
+  assign active_col = request.params.col | default: '' | strip
+
+  assign pool_count = 0
+  assign pool_col_handles = settings.catalog_collection_handles | default: 'tecnologia,informatica,cozinha,casa,novidades' | strip | split: ','
+  if active_col != blank
+    assign pool_col_handles = active_col | split: ','
+  endif
+  assign pool_seen = '|'
+
+  for col_handle in pool_col_handles
+    assign pcol = collections[col_handle]
+    if pcol != blank
+      for product in pcol.products
+        assign seen_key = '|' | append: product.id | append: '|'
+        unless pool_seen contains seen_key
+          assign pool_seen = pool_seen | append: product.id | append: '|'
+          if active_tipo == blank or product.type == active_tipo
+            assign pool_count = pool_count | plus: 1
+          endif
+        endunless
+      endfor
+    endif
+  endfor
+-%}
+
+<section class="section catalog" data-catalog data-catalog-page-url="{{ catalog_page_url }}">
+  <div class="page-width catalog__inner">
+    {% render 'catalog-header', section: section, catalog_page_url: catalog_page_url, active_col: active_col %}
+
+    {% render 'catalog-type-filters',
+      section: section,
+      catalog_page_url: catalog_page_url,
+      active_tipo: active_tipo,
+      product_count: pool_count
+    %}
+
+    <div class="catalog-grid-wrap">
+      <div class="catalog-grid" data-collection-grid>
+        {% render 'catalog-product-pool', active_tipo: active_tipo, active_col: active_col %}
+      </div>
+      <div class="catalog-empty" data-catalog-empty{% unless pool_count == 0 %} hidden{% endunless %}>
+        <p class="catalog-empty__title">{{ 'catalog.no_type_results' | t }}</p>
+        <a href="{{ catalog_page_url }}" class="btn btn--primary">{{ 'catalog.all_types' | t }}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'catalog.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Catálogo",
+  "tag": "section",
+  "class": "section-main-catalog",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Coleção completa"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título",
+      "default": "Catálogo"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descrição",
+      "default": "Explora o catálogo por coleção ou filtra por tipo de produto."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category_cards",
+      "label": "Mostrar cartões de coleção",
+      "default": true,
+      "info": "Atalhos visuais para Mais Vendidos, Novidades, etc."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type_filters",
+      "label": "Mostrar filtro por tipo de peça",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Coleção",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Etiqueta (opcional)"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Coleção"
+        }
+      ]
+    },
+    {
+      "type": "product_type",
+      "name": "Tipo de peça",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Nome visível",
+          "default": "T-shirts"
+        },
+        {
+          "type": "text",
+          "id": "type_value",
+          "label": "Tipo no Shopify",
+          "default": "T-Shirt",
+          "info": "Igual ao campo Tipo do produto (ex: T-Shirt, Pants)."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Catálogo",
+      "blocks": [
+        { "type": "category", "settings": { "label": "Tecnologia", "collection": "tecnologia" } },
+        { "type": "category", "settings": { "label": "Informática", "collection": "informatica" } },
+        { "type": "category", "settings": { "label": "Cozinha", "collection": "cozinha" } },
+        { "type": "category", "settings": { "label": "Casa", "collection": "casa" } },
+        { "type": "category", "settings": { "label": "Novidades", "collection": "novidades" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

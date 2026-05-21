@@ -1,0 +1,13 @@
+{%- comment -%}
+  Placeholder neutro (sem fotos de roupa demo). Parâmetro: label (opcional, para aria).
+{%- endcomment -%}
+<div
+  class="placeholder-media"
+  role="img"
+  {% if label != blank %}aria-label="{{ label | escape }}"{% else %}aria-hidden="true"{% endif %}
+  style="width:100%;height:100%;min-height:12rem;background:linear-gradient(145deg, var(--color-background-secondary) 0%, var(--color-border) 100%);display:flex;align-items:center;justify-content:center"
+>
+  {%- if label != blank -%}
+    <span style="font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-secondary);padding:1rem;text-align:center">{{ label }}</span>
+  {%- endif -%}
+</div>

@@ -1,0 +1,34 @@
+<section class="section newsletter-section">
+  <div class="page-width newsletter-section__inner text-center">
+    {% if section.settings.heading != blank %}
+      <h2 class="section__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+    {% if section.settings.text != blank %}
+      <p class="newsletter-section__text">{{ section.settings.text }}</p>
+    {% endif %}
+    {% form 'customer', class: 'newsletter-section__form' %}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <input
+        type="email"
+        name="contact[email]"
+        class="newsletter-section__input"
+        placeholder="{{ 'newsletter.placeholder' | t }}"
+        required
+        autocomplete="email"
+      >
+      <button type="submit" class="btn btn--primary">{{ section.settings.button_label }}</button>
+    {% endform %}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "default": "Novidades na tua caixa de entrada", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "default": "Subscrever", "label": "Button Label" }
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

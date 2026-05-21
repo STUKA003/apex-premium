@@ -1,0 +1,25 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ shop.name | json }},
+  "url": {{ request.origin | json }}
+  {%- if settings.logo -%}
+  ,"logo": {{ settings.logo | image_url: width: 500 | prepend: 'https:' | json }}
+  {%- endif -%}
+  {%- assign social_count = 0 -%}
+  {%- if settings.social_instagram != blank -%}{%- assign social_count = social_count | plus: 1 -%}{%- endif -%}
+  {%- if settings.social_facebook != blank -%}{%- assign social_count = social_count | plus: 1 -%}{%- endif -%}
+  {%- if settings.social_twitter != blank -%}{%- assign social_count = social_count | plus: 1 -%}{%- endif -%}
+  {%- if settings.social_tiktok != blank -%}{%- assign social_count = social_count | plus: 1 -%}{%- endif -%}
+  {%- if social_count > 0 -%}
+  ,"sameAs": [
+    {%- assign first = true -%}
+    {%- if settings.social_instagram != blank -%}{%- unless first -%},{%- endunless -%}{{ settings.social_instagram | json }}{%- assign first = false -%}{%- endif -%}
+    {%- if settings.social_facebook != blank -%}{%- unless first -%},{%- endunless -%}{{ settings.social_facebook | json }}{%- assign first = false -%}{%- endif -%}
+    {%- if settings.social_twitter != blank -%}{%- unless first -%},{%- endunless -%}{{ settings.social_twitter | json }}{%- assign first = false -%}{%- endif -%}
+    {%- if settings.social_tiktok != blank -%}{%- unless first -%},{%- endunless -%}{{ settings.social_tiktok | json }}{%- endif -%}
+  ]
+  {%- endif -%}
+}
+</script>

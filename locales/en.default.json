@@ -1,0 +1,136 @@
+{
+  "general": {
+    "search": "Search",
+    "search_placeholder": "Search products...",
+    "close": "Close",
+    "menu": "Menu",
+    "cart": "Cart",
+    "account": "Account",
+    "loading": "Loading",
+    "skip_to_content": "Skip to content",
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "share": "Share",
+    "copy_link": "Copy link",
+    "link_copied": "Link copied"
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "loading": "Loading",
+    "unit_price_separator": "per"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "quantity": "Quantity",
+      "in_stock": "In stock",
+      "low_stock": "Only {{ count }} left",
+      "out_of_stock": "Out of stock",
+      "on_sale": "Sale",
+      "new": "New",
+      "quick_add": "Quick add",
+      "view_product": "View product",
+      "price": {
+        "from": "From {{ price }}",
+        "regular": "Regular price",
+        "sale": "Sale price"
+      }
+    }
+  },
+  "home": {
+    "empty_products_title": "No products in this section yet",
+    "empty_products_text": "New products will appear here soon. Meanwhile, browse the full catalog.",
+    "empty_products_cta": "Go to catalog"
+  },
+  "footer": {
+    "shop_title": "Shop",
+    "info_title": "Information",
+    "link_new": "New arrivals",
+    "link_tech": "Technology",
+    "link_informatica": "Computing",
+    "link_kitchen": "Kitchen",
+    "link_home": "Home & utilities",
+    "link_about": "About us",
+    "link_contact": "Contact",
+    "payment_methods": "We accept"
+  },
+  "catalog": {
+    "all": "All",
+    "nav_label": "Catalog categories",
+    "back": "Back to catalog",
+    "pieces": "items",
+    "items_label": "products",
+    "type_label": "Product type",
+    "shop_by_type": "Shop by type",
+    "all_types": "All items",
+    "clear_filter": "View all",
+    "no_type_results": "No products in this type. Try another type."
+  },
+  "collections": {
+    "general": {
+      "items": "{{ count }} products",
+      "empty": "No products found",
+      "filter": "Filter",
+      "sort": "Sort",
+      "clear_all": "Clear all",
+      "apply": "Apply"
+    },
+    "sorting": {
+      "title": "Sort by",
+      "featured": "Featured",
+      "best_selling": "Best selling",
+      "az": "Alphabetically, A-Z",
+      "za": "Alphabetically, Z-A",
+      "price_ascending": "Price, low to high",
+      "price_descending": "Price, high to low",
+      "date_ascending": "Date, old to new",
+      "date_descending": "Date, new to old"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "empty": "Your cart is empty",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "note": "Order note",
+      "remove": "Remove",
+      "update": "Update",
+      "free_shipping_remaining": "Spend {{ amount }} more for free shipping",
+      "free_shipping_achieved": "You've unlocked free shipping!"
+    }
+  },
+  "newsletter": {
+    "label": "Email",
+    "placeholder": "Enter your email",
+    "submit": "Subscribe",
+    "success": "Thanks for subscribing!"
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read more",
+      "back_to_blog": "Back to blog"
+    }
+  },
+  "404": {
+    "title": "Page not found",
+    "subtext": "The page you're looking for doesn't exist.",
+    "button": "Back to home"
+  },
+  "search": {
+    "no_results": "No results for \"{{ terms }}\"",
+    "results_count": "{{ count }} results"
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Gift card — {{ value }}"
+    }
+  }
+}

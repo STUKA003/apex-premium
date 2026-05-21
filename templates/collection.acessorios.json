@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Complementos",
+        "heading": "Acessórios",
+        "description": "Detalhes que completam o look — bonés, malas, gorros e mais.",
+        "show_catalog_link": true,
+        "show_type_filters": true,
+        "products_per_page": 12
+      },
+      "blocks": {
+        "type_cap": { "type": "product_type", "settings": { "label": "Bonés", "type_value": "Cap" } },
+        "type_bag": { "type": "product_type", "settings": { "label": "Malas", "type_value": "Bag" } },
+        "type_beanie": { "type": "product_type", "settings": { "label": "Gorros", "type_value": "Beanie" } },
+        "type_socks": { "type": "product_type", "settings": { "label": "Meias", "type_value": "Socks" } }
+      },
+      "block_order": ["type_cap", "type_bag", "type_beanie", "type_socks"]
+    }
+  },
+  "order": ["main"]
+}

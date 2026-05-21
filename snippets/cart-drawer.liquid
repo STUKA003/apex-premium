@@ -1,0 +1,82 @@
+{%- unless settings.cart_type == 'page' -%}
+<div class="cart-drawer" data-cart-drawer aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-drawer-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-label="{{ 'cart.general.title' | t }}">
+    <header class="cart-drawer__header">
+      <h2 class="cart-drawer__title">{{ 'cart.general.title' | t }} <span data-cart-count>({{ cart.item_count }})</span></h2>
+      <button type="button" class="cart-drawer__close btn-icon" data-cart-drawer-close aria-label="{{ 'general.close' | t }}">
+        {% render 'icon', icon: 'close', size: 24 %}
+      </button>
+    </header>
+
+    {%- if settings.cart_show_free_shipping -%}
+      <div class="cart-drawer__shipping" data-free-shipping-bar data-threshold="{{ settings.cart_free_shipping_threshold }}" data-cart-total="{{ cart.total_price }}" data-achieved="{{ 'cart.general.free_shipping_achieved' | t }}" data-remaining="{{ 'cart.general.free_shipping_remaining' | t }}">
+        <p class="cart-drawer__shipping-text" data-free-shipping-text></p>
+        <div class="cart-drawer__shipping-progress">
+          <span class="cart-drawer__shipping-fill" data-free-shipping-fill style="width: 0%"></span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="cart-drawer__body" data-cart-drawer-body>
+      {%- if cart == empty -%}
+        <div class="cart-drawer__empty">
+          <p>{{ 'cart.general.empty' | t }}</p>
+          <a href="{{ pages['catalogo'].url }}" class="btn btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+        </div>
+      {%- else -%}
+        <ul class="cart-drawer__items" data-cart-items>
+          {%- for item in cart.items -%}
+            <li class="cart-drawer__item" data-cart-item data-key="{{ item.key }}">
+              <a href="{{ item.url }}" class="cart-drawer__item-image">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="cart-drawer__item-details">
+                <a href="{{ item.url }}" class="cart-drawer__item-title">{{ item.product.title }}</a>
+                {%- unless item.variant.title == 'Default Title' -%}
+                  <p class="cart-drawer__item-variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <div class="cart-drawer__item-bottom">
+                  <div class="quantity-selector quantity-selector--sm" data-quantity-selector>
+                    <button type="button" class="quantity-selector__btn" data-qty-minus aria-label="Decrease">{% render 'icon', icon: 'minus', size: 14 %}</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-qty-input data-line="{{ forloop.index }}" aria-label="{{ 'products.product.quantity' | t }}">
+                    <button type="button" class="quantity-selector__btn" data-qty-plus aria-label="Increase">{% render 'icon', icon: 'plus', size: 14 %}</button>
+                  </div>
+                  <span class="cart-drawer__item-price">{{ item.final_line_price | money }}</span>
+                </div>
+              </div>
+              <button type="button" class="cart-drawer__item-remove btn-icon" data-cart-remove="{{ item.key }}" aria-label="{{ 'cart.general.remove' | t }}">
+                {% render 'icon', icon: 'trash', size: 18 %}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if settings.cart_show_upsells and settings.cart_upsell_collection != blank and cart != empty -%}
+      <div class="cart-drawer__upsells">
+        <p class="cart-drawer__upsells-title">You may also like</p>
+        <div class="cart-drawer__upsells-grid">
+          {%- for product in settings.cart_upsell_collection.products limit: 3 -%}
+            {% render 'product-card', product: product, show_quick_add: true %}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <footer class="cart-drawer__footer" {% if cart == empty %}hidden{% endif %} data-cart-footer>
+      <div class="cart-drawer__subtotal">
+        <span>{{ 'cart.general.subtotal' | t }}</span>
+        <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+      </div>
+      <a href="{{ routes.cart_url }}" class="btn btn--secondary btn--full">{{ 'cart.general.update' | t }}</a>
+      <form action="{{ routes.cart_url }}" method="post">
+        <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'cart.general.checkout' | t }}</button>
+      </form>
+    </footer>
+  </div>
+</div>
+{%- endunless -%}

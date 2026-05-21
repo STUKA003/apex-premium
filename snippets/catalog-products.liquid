@@ -1,0 +1,20 @@
+{%- comment -%}
+  Grelha de produtos. products: array, paginate: optional
+{%- endcomment -%}
+<div class="catalog-grid-wrap">
+  {%- if products.size > 0 -%}
+    <div class="catalog-grid" data-collection-grid>
+      {%- for product in products -%}
+        {% render 'product-card', product: product, card_index: forloop.index %}
+      {%- endfor -%}
+    </div>
+    {%- if paginate -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- else -%}
+    <div class="catalog-empty">
+      <p class="catalog-empty__title">{{ 'collections.general.empty' | t }}</p>
+      <a href="{{ routes.root_url }}" class="btn btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>

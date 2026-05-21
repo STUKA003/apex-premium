@@ -1,0 +1,11 @@
+{% if section.settings.video != blank %}
+<section class="hero section--tight">
+  <div class="hero__media">{{ section.settings.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true }}</div>
+  <div class="hero__overlay"></div>
+  <div class="hero__content page-width">
+    {% if section.settings.heading != blank %}<h1 class="hero__title">{{ section.settings.heading }}</h1>{% endif %}
+    {% if section.settings.button_label != blank %}<a href="{{ section.settings.button_link }}" class="btn btn--primary mt-2">{{ section.settings.button_label }}</a>{% endif %}
+  </div>
+</section>
+{% endif %}
+{% schema %}{"name":"Hero video","tag":"section","settings":[{"type":"video","id":"video","label":"Video"},{"type":"text","id":"heading","label":"Heading"},{"type":"text","id":"button_label","label":"Button"},{"type":"url","id":"button_link","label":"Link"}],"presets":[{"name":"Hero video"}]}{% endschema %}

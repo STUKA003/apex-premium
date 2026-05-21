@@ -1,0 +1,13 @@
+{%- if settings.enable_search -%}
+<div class="search-modal" data-search-modal aria-hidden="true">
+  <div class="search-modal__overlay" data-search-close></div>
+  <div class="search-modal__panel" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}">
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form">
+      <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search_placeholder' | t }}" class="search-modal__input" data-search-input autocomplete="off">
+      <button type="submit" class="btn-icon" aria-label="{{ 'general.search' | t }}">{% render 'icon', icon: 'search', size: 22 %}</button>
+      <button type="button" class="btn-icon search-modal__close" data-search-close aria-label="{{ 'general.close' | t }}">{% render 'icon', icon: 'close', size: 22 %}</button>
+    </form>
+    <div class="search-modal__results" data-search-results hidden></div>
+  </div>
+</div>
+{%- endif -%}

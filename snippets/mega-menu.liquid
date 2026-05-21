@@ -1,0 +1,27 @@
+{%- if settings.enable_mega_menu and link.links.size > 0 -%}
+<div class="mega-menu" data-mega-menu>
+  <div class="mega-menu__inner page-width">
+    <div class="mega-menu__links">
+      {%- for child_link in link.links -%}
+        <div class="mega-menu__column">
+          <a href="{{ child_link.url }}" class="mega-menu__heading">{{ child_link.title }}</a>
+          {%- if child_link.links.size > 0 -%}
+            <ul class="mega-menu__sublist">
+              {%- for grandchild in child_link.links -%}
+                <li><a href="{{ grandchild.url }}">{{ grandchild.title }}</a></li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if block.settings.mega_menu_image != blank -%}
+      <div class="mega-menu__image">
+        <a href="{{ block.settings.mega_menu_link | default: link.url }}">
+          <img src="{{ block.settings.mega_menu_image | image_url: width: 400 }}" alt="" loading="lazy" width="400" height="300">
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+{%- endif -%}

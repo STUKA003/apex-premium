@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-collection",
+      "settings": {
+        "eyebrow": "Mais procurados",
+        "heading": "Mais Vendidos",
+        "description": "As peças preferidas dos nossos clientes — essenciais que não saem de moda.",
+        "show_catalog_link": true,
+        "show_type_filters": true,
+        "products_per_page": 12
+      },
+      "blocks": {
+        "type_hoodie": { "type": "product_type", "settings": { "label": "Hoodies", "type_value": "Hoodie" } },
+        "type_tshirt": { "type": "product_type", "settings": { "label": "T-shirts", "type_value": "T-Shirt" } },
+        "type_pants": { "type": "product_type", "settings": { "label": "Calças", "type_value": "Pants" } },
+        "type_jacket": { "type": "product_type", "settings": { "label": "Casacos", "type_value": "Jacket" } }
+      },
+      "block_order": ["type_hoodie", "type_tshirt", "type_pants", "type_jacket"]
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,33 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "acc1": {
+          "type": "accordion",
+          "settings": {
+            "title": "Shipping & Delivery",
+            "content": "<p>Free standard shipping on orders over €100. Delivery in 2-5 business days.</p>"
+          }
+        },
+        "acc2": {
+          "type": "accordion",
+          "settings": {
+            "title": "Returns",
+            "content": "<p>30-day hassle-free returns. Items must be unworn with original tags.</p>"
+          }
+        },
+        "trust": {
+          "type": "trust",
+          "settings": {}
+        }
+      },
+      "block_order": ["acc1", "acc2", "trust"],
+      "settings": {
+        "show_related": true,
+        "related_heading": "Complete the look"
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -1,0 +1,222 @@
+{{ 'catalog.css' | asset_url | stylesheet_tag }}
+
+{%- if collection.handle == 'all' or collection.handle == 'frontpage' -%}
+  {%- assign catalog_redirect = pages['catalogo'].url | default: routes.collections_url -%}
+  <meta http-equiv="refresh" content="0;url={{ catalog_redirect }}">
+  <link rel="canonical" href="{{ catalog_redirect }}">
+  <section class="section">
+    <div class="page-width text-center">
+      <p>{{ 'catalog.all' | t }}</p>
+      <a href="{{ catalog_redirect }}" class="btn btn--primary mt-2">{{ 'catalog.all' | t }}</a>
+    </div>
+  </section>
+  <script>window.location.replace({{ catalog_redirect | json }});</script>
+{%- else -%}
+
+{%- liquid
+  assign catalog_page_url = pages['catalogo'].url | default: routes.collections_url
+  assign active_tipo = request.params.tipo | default: ''
+  assign filter_base = collection.url
+
+  assign hero_eyebrow = section.settings.eyebrow
+  if hero_eyebrow == blank
+    case collection.handle
+      when 'novidades'
+        assign hero_eyebrow = 'Novidades'
+      when 'tecnologia'
+        assign hero_eyebrow = 'Tecnologia'
+      when 'informatica'
+        assign hero_eyebrow = 'Informática'
+      when 'cozinha'
+        assign hero_eyebrow = 'Cozinha'
+      when 'casa'
+        assign hero_eyebrow = 'Casa & utilidades'
+    endcase
+  endif
+
+  assign hero_desc = section.settings.description
+  if hero_desc == blank and collection.description != blank
+    assign hero_desc = collection.description
+  endif
+
+  assign hero_fallback = 'category-1'
+  case collection.handle
+    when 'novidades'
+      assign hero_fallback = 'lifestyle'
+    when 'tecnologia'
+      assign hero_fallback = 'category-1'
+    when 'informatica'
+      assign hero_fallback = 'category-2'
+    when 'cozinha'
+      assign hero_fallback = 'category-3'
+    when 'casa'
+      assign hero_fallback = 'category-4'
+  endcase
+
+  assign visible_count = collection.products_count
+  if active_tipo != blank
+    assign visible_count = 0
+    for product in collection.products
+      if product.type == active_tipo
+        assign visible_count = visible_count | plus: 1
+      endif
+    endfor
+  endif
+-%}
+
+{%- paginate collection.products by section.settings.products_per_page | default: settings.collection_products_per_page -%}
+<section
+  class="section catalog catalog--collection"
+  data-catalog
+  data-catalog-page-url="{{ filter_base }}"
+>
+  <div class="page-width catalog__inner">
+    {%- if section.settings.show_catalog_link -%}
+      <nav class="collection-breadcrumb" aria-label="{{ 'general.breadcrumb' | t }}">
+        <a href="{{ catalog_page_url }}">{{ 'catalog.back' | t }}</a>
+        <span aria-hidden="true">/</span>
+        <span>{{ collection.title }}</span>
+      </nav>
+    {%- endif -%}
+
+    <header class="collection-hero">
+      <div class="collection-hero__media">
+        {%- if collection.image -%}
+          <img
+            src="{{ collection.image | image_url: width: 1600 }}"
+            alt="{{ collection.image.alt | default: collection.title | escape }}"
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- else -%}
+          <img
+            src="{% render 'demo-fallback-image', id: hero_fallback %}"
+            alt=""
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+          >
+        {%- endif -%}
+        <div class="collection-hero__overlay" aria-hidden="true"></div>
+      </div>
+      <div class="collection-hero__content">
+        {%- if hero_eyebrow != blank -%}
+          <p class="collection-hero__eyebrow">{{ hero_eyebrow }}</p>
+        {%- endif -%}
+        <h1 class="collection-hero__title">{{ section.settings.heading | default: collection.title }}</h1>
+        {%- if hero_desc != blank -%}
+          <div class="collection-hero__description rte">{{ hero_desc }}</div>
+        {%- endif -%}
+        <p class="collection-hero__meta">
+          <span data-catalog-count>{{ visible_count }}</span>
+          {{ 'catalog.items_label' | t }}
+        </p>
+      </div>
+    </header>
+
+    {%- if section.settings.show_type_filters -%}
+      {% render 'catalog-type-filters-collection',
+        section: section,
+        collection: collection,
+        filter_base: filter_base,
+        active_tipo: active_tipo,
+        product_count: visible_count
+      %}
+    {%- endif -%}
+
+    <div class="catalog-grid-wrap">
+      <div class="catalog-grid" data-collection-grid>
+        {%- for product in collection.products -%}
+          <div
+            class="catalog-grid__item"
+            data-product-type="{{ product.type | escape }}"
+            {% if active_tipo != blank and product.type != active_tipo %} hidden{% endif %}
+          >
+            {% render 'product-card', product: product, card_index: forloop.index %}
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div
+        class="catalog-empty"
+        data-catalog-empty
+        {% if visible_count > 0 %}hidden{% endif %}
+      >
+        <p class="catalog-empty__title">{{ 'catalog.no_type_results' | t }}</p>
+        <a href="{{ filter_base }}" class="btn btn--primary">{{ 'catalog.all_types' | t }}</a>
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+{%- endpaginate -%}
+
+<script src="{{ 'catalog.js' | asset_url }}" defer></script>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Coleção",
+  "tag": "section",
+  "class": "section-main-collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow (opcional)",
+      "info": "Se vazio, usa texto automático por coleção."
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título (opcional)",
+      "info": "Se vazio, usa o nome da coleção."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Descrição (opcional)",
+      "info": "Se vazio, usa a descrição da coleção no admin."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_catalog_link",
+      "label": "Link voltar ao catálogo",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_type_filters",
+      "label": "Filtro por tipo de peça",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "default": 16,
+      "label": "Produtos por página"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_type",
+      "name": "Tipo de peça",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nome visível", "default": "T-shirts" },
+        { "type": "text", "id": "type_value", "label": "Tipo no Shopify", "default": "T-Shirt" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Coleção" }]
+}
+{% endschema %}

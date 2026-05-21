@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Journal",
+        "alignment": "center"
+      }
+    }
+  },
+  "order": ["main"]
+}

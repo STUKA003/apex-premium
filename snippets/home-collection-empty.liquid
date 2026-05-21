@@ -1,0 +1,18 @@
+{%- comment -%}
+  Estado vazio quando não há produtos na coleção em destaque.
+  Parâmetros: catalog_url, collection (opcional)
+{%- endcomment -%}
+{%- liquid
+  assign shop_url = catalog_url
+  if shop_url == blank
+    assign shop_url = pages['catalogo'].url | default: routes.all_products_collection_url
+  endif
+  if collection != blank
+    assign shop_url = shop_url | append: '?col=' | append: collection.handle
+  endif
+-%}
+<div class="home-empty-collection text-center" style="padding:2.5rem 1rem;border:1px dashed var(--color-border);border-radius:var(--radius)">
+  <p class="home-empty-collection__title" style="font-size:1.15rem;font-weight:600;margin:0 0 0.5rem">{{ 'home.empty_products_title' | t }}</p>
+  <p class="home-empty-collection__text" style="margin:0 0 1.25rem;color:var(--color-text-secondary);max-width:28rem;margin-left:auto;margin-right:auto">{{ 'home.empty_products_text' | t }}</p>
+  <a href="{{ shop_url }}" class="btn btn--primary">{{ 'home.empty_products_cta' | t }}</a>
+</div>

@@ -1,0 +1,50 @@
+<section class="section cart-page">
+  <div class="page-width" style="max-width:900px">
+    <h1 class="section__heading" style="margin-bottom:2rem">{{ 'cart.general.title' | t }}</h1>
+
+    {%- if cart == empty -%}
+      <div class="text-center" style="padding:4rem 0">
+        <p style="margin-bottom:1.5rem;color:var(--color-text-secondary)">{{ 'cart.general.empty' | t }}</p>
+        <a href="{{ pages['catalogo'].url }}" class="btn btn--primary">{{ 'cart.general.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart-form">
+        <ul style="border-top:1px solid var(--color-border)">
+          {%- for item in cart.items -%}
+            <li style="display:grid;grid-template-columns:100px 1fr auto;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--color-border);align-items:center">
+              <a href="{{ item.url }}">
+                {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="" width="100" height="100" style="border-radius:var(--radius);object-fit:cover">{% endif %}
+              </a>
+              <div>
+                <a href="{{ item.url }}" style="font-weight:600">{{ item.product.title }}</a>
+                {%- unless item.variant.title == 'Default Title' -%}<p style="font-size:.85rem;color:var(--color-text-secondary)">{{ item.variant.title }}</p>{%- endunless -%}
+                <div class="quantity-selector quantity-selector--sm mt-1" data-quantity-selector>
+                  <button type="button" class="quantity-selector__btn" data-qty-minus>{% render 'icon', icon: 'minus', size: 14 %}</button>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-line="{{ forloop.index }}">
+                  <button type="button" class="quantity-selector__btn" data-qty-plus>{% render 'icon', icon: 'plus', size: 14 %}</button>
+                </div>
+              </div>
+              <p style="font-weight:600">{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div style="margin-top:2rem;padding:2rem;background:var(--color-background-secondary);border-radius:var(--radius)">
+          <div style="display:flex;justify-content:space-between;font-size:1.25rem;font-weight:600;margin-bottom:1.5rem">
+            <span>{{ 'cart.general.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+          <button type="submit" name="checkout" class="btn btn--primary btn--full">{{ 'cart.general.checkout' | t }}</button>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "section",
+  "class": "section-main-cart"
+}
+{% endschema %}
